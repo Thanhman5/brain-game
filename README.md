@@ -47,6 +47,11 @@ src/
 
 Nguyên tắc mở rộng: logic gameplay để trong module thuần, Three.js chỉ phụ trách hiển thị/input 3D, DOM phụ trách chữ và nút bấm. Thêm mini game mới bằng module riêng thay vì dồn mọi thứ vào `GameApp.ts`.
 
+Danh mục ý tưởng:
+
+- [`docs/mini-game-catalog.md`](docs/mini-game-catalog.md) — 144 mini game thuộc 12 nhóm, không giới hạn 2D/3D.
+- [`docs/brain-training-game-catalog.md`](docs/brain-training-game-catalog.md) — bộ game tiêu biểu, game tham chiếu và danh sách ưu tiên ban đầu.
+
 ## Ghi chú kỹ thuật
 
 - Renderer giới hạn pixel ratio tối đa 2 để tránh quá tải GPU trên điện thoại.
