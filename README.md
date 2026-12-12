@@ -4,6 +4,10 @@ Bộ sưu tập **144 mini game luyện tập trí óc** chạy trên web, thu�
 
 Game không giới hạn 2D hay 3D. Shell dùng chung quản lý danh sách, tìm kiếm, độ khó, điểm và tiến trình; từng mini game chọn renderer phù hợp: DOM/chữ, Canvas 2D, Three.js 3D, Web Audio hoặc kết hợp.
 
+**Chơi ngay:** https://rawcdn.githack.com/Thanhman5/brain-game/0ba3e929a735523af9c810ea53d6e8bb9abea13cac93f257afac81cf6122cfa1/index.html
+
+Bản build tĩnh cũng nằm ở nhánh `gh-pages`. Muốn dùng GitHub Pages chính thức: vào Settings → Pages → Build and deployment → Source chọn **GitHub Actions**, rồi chạy lại workflow "Deploy Brain Game to GitHub Pages" (repo dùng định dạng Git SHA-256 nên workflow tải tarball thay vì `actions/checkout`).
+
 ## Chạy local
 
 Yêu cầu Node.js bản mới.
