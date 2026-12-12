@@ -51,6 +51,7 @@ src/
   style.css
 tests/
   check-games.mjs
+  visual-check.mjs
 docs/
   architecture.md
   mini-game-catalog.md
