@@ -1,10 +1,8 @@
-# Brain Game
+# Brain Game — 144 mini game
 
-Game 3D chạy trên web, dựng bằng **Three.js + Vite + TypeScript**.
+Bộ sưu tập **144 mini game luyện tập trí óc** chạy trên web, thuộc 12 nhóm: trí nhớ, chú ý, tốc độ, điều hành, logic, toán, ngôn ngữ, hình học không gian, ảo ảnh thị giác, âm thanh/âm nhạc, vận động và sáng tạo/xã hội/kiến thức.
 
-Hướng game gồm các màn **hình học không gian** và **ảo ảnh thị giác**, nên Three.js được chọn để kiểm soát trực tiếp khối 3D, góc camera, phối cảnh, ánh sáng và vật liệu.
-
-Bản đầu tiên là khung project có thể chơi thử: chạm/chọn quả cầu màu cam phát sáng để ghi điểm, kéo để xoay camera, cuộn hoặc chụm để phóng to/thu nhỏ. Điểm kỷ lục được lưu trong trình duyệt bằng `localStorage`. Đây là màn kiểm tra nền tảng, chưa phải màn hình học/ảo ảnh hoàn chỉnh.
+Game không giới hạn 2D hay 3D. Shell dùng chung quản lý danh sách, tìm kiếm, độ khó, điểm và tiến trình; từng mini game chọn renderer phù hợp: DOM/chữ, Canvas 2D, Three.js 3D, Web Audio hoặc kết hợp.
 
 ## Chạy local
 
@@ -15,45 +13,52 @@ npm install
 npm run dev
 ```
 
-Vite sẽ in địa chỉ local trong terminal.
+Mở địa chỉ Vite in trong terminal. Có thể mở thẳng một game bằng URL:
+
+```text
+/?game=memory-matrix&difficulty=2&seed=12345
+```
+
+`seed` giúp tái hiện cùng một lượt chơi để kiểm tra hoặc chia sẻ thử thách.
 
 ## Kiểm tra và build
 
 ```bash
 npm run typecheck
 npm run build
+npm run check:games
 npm run preview
 ```
 
-Bản build nằm trong `dist/` và dùng đường dẫn asset tương đối (`base: "./"`), nên có thể deploy lên GitHub Pages, Cloudflare Pages hoặc một thư mục static bất kỳ.
+`check:games` build bản production rồi dùng Chromium headless mở từng game trong 144 game, thực hiện tương tác chính đầu tiên, rời game để kiểm tra dispose và báo game nào lỗi console/pageerror. Cần Chromium của Playwright trong cache hoặc đặt biến môi trường `CHROMIUM_PATH`.
 
-## Cấu trúc
+Bản build nằm trong `dist/`, dùng đường dẫn asset tương đối (`base: "./"`), deploy được lên GitHub Pages, Cloudflare Pages hoặc thư mục static bất kỳ.
+
+## Kiến trúc
+
+Chi tiết tại [`docs/architecture.md`](docs/architecture.md). Tóm tắt:
 
 ```text
 src/
-  game/
-    GameApp.ts   # Renderer, scene, camera, input và vòng lặp game
-    config.ts    # Thông số camera, màu sắc, giới hạn gameplay
-    logic.ts     # Logic thuần, không phụ thuộc Three.js/DOM
-    storage.ts   # Save localStorage có version
-    levels/
-      types.ts   # Loại màn: hình học không gian, ảo ảnh, phản xạ
-      catalog.ts # Danh mục màn chơi và trạng thái triển khai
-  ui/
-    hud.ts       # Điểm, kỷ lục, thông báo và nút chơi lại
-  main.ts        # Điểm khởi động
-  style.css      # HUD và bố cục toàn màn hình
+  shell/       # App shell, progress, audio, RNG, DOM/Canvas/Three adapters, engines
+  games/
+    catalog.ts # Metadata 144 game
+    registry.ts# Lazy-load module theo nhóm
+    memory.ts, attention.ts, speed.ts, executive.ts,
+    logic.ts, math.ts, language.ts, spatial.ts,
+    illusion.ts, audio.ts, motor.ts, creativeSocial.ts
+  main.ts
+  style.css
+tests/
+  check-games.mjs
+docs/
+  architecture.md
+  mini-game-catalog.md
+  brain-training-game-catalog.md
 ```
 
-Nguyên tắc mở rộng: logic gameplay để trong module thuần, Three.js chỉ phụ trách hiển thị/input 3D, DOM phụ trách chữ và nút bấm. Thêm mini game mới bằng module riêng thay vì dồn mọi thứ vào `GameApp.ts`.
+Three.js chỉ tải khi mở nhóm game cần 3D. Tiến trình lưu trong `localStorage` khóa `brain-game-progress-v2`.
 
-Danh mục ý tưởng:
+## Lưu ý nội dung
 
-- [`docs/mini-game-catalog.md`](docs/mini-game-catalog.md) — 144 mini game thuộc 12 nhóm, không giới hạn 2D/3D.
-- [`docs/brain-training-game-catalog.md`](docs/brain-training-game-catalog.md) — bộ game tiêu biểu, game tham chiếu và danh sách ưu tiên ban đầu.
-
-## Ghi chú kỹ thuật
-
-- Renderer giới hạn pixel ratio tối đa 2 để tránh quá tải GPU trên điện thoại.
-- Canvas tự resize theo container và camera cập nhật tỉ lệ khung hình.
-- Save dùng khóa `brain-game-save-v1`; khi đổi cấu trúc save phải tăng version và viết migrate.
+"Luyện tập trí óc" là tên thể loại game. Điểm trong game phản ánh tốc độ/độ chính xác ở từng nhiệm vụ, không phải chỉ số IQ hay chẩn đoán y khoa.
